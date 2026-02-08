@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma 2026 | Gestão 3.0</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/litepicker/dist/litepicker.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css"/>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Inter', 'sans-serif'], 
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: { 
+                        'neon-cyan': '#00f3ff', 
+                        'neon-purple': '#bc13fe', 
+                        'neon-green': '#0aff68',
+                        'neon-pink': '#ff2d95',
+                        'neon-orange': '#ff6b35'
+                    },
+                    animation: { 
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
+                        'slide-up': 'slide-up 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'fade-in': 'fade-in 0.4s ease-out forwards',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'bounce-subtle': 'bounce-subtle 2s ease-in-out infinite'
+                    },
+                    keyframes: { 
+                        'float': { '0%, 100%': { transform: 'translateY(0) rotate(0deg)' }, '50%': { transform: 'translateY(-20px) rotate(2deg)' } },
+                        'glow-pulse': { '0%, 100%': { boxShadow: '0 0 20px var(--glow-color, rgba(0,243,255,0.3))' }, '50%': { boxShadow: '0 0 40px var(--glow-color, rgba(0,243,255,0.6))' } },
+                        'slide-up': { 'from': { opacity: '0', transform: 'translateY(30px)' }, 'to': { opacity: '1', transform: 'translateY(0)' } },
+                        'fade-in': { 'from': { opacity: '0' }, 'to': { opacity: '1' } },
+                        'bounce-subtle': { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-5px)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* ============================================
+           GESTÃO 3.0 - PREMIUM THEME SYSTEM
+           ============================================ */
+        
+        :root {
+            --perspective: 1500px;
+            --transition-fast: 0.15s;
+            --transition-normal: 0.3s;
+            --transition-slow: 0.5s;
+            --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Neon Colors */
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-green: #0aff68;
+            --neon-pink: #ff2d95;
+            --neon-amber: #ffb800;
+        }
+
+        /* === DARK THEME === */
+        .dark {
+            --bg-primary: #020617;
+            --bg-secondary: #0f172a;
+            --bg-tertiary: #1e293b;
+            --bg-glass: rgba(15, 23, 42, 0.7);
+            --bg-glass-hover: rgba(15, 23, 42, 0.85);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-tertiary: #64748b;
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(0, 243, 255, 0.4);
+            
+            --glow-color: rgba(0, 243, 255, 0.4);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* === LIGHT THEME === */
+        html:not(.dark) {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --bg-tertiary: #e2e8f0;
+            --bg-glass: rgba(255, 255, 255, 0.8);
+            --bg-glass-hover: rgba(255, 255, 255, 0.95);
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-tertiary: #64748b;
+            
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-glow: rgba(59, 130, 246, 0.4);
+            
+            --glow-color: rgba(59, 130, 246, 0.3);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            
+            --neon-cyan: #0891b2;
+            --neon-purple: #7c3aed;
+            --neon-green: #059669;
+            --neon-pink: #db2777;
+        }
+
+        /* === BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color var(--transition-slow), color var(--transition-normal);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================
+           ANIMATED BACKGROUND - SPACE THEME
+           ============================================ */
+        
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            pointer-events: none;
+        }
+
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            transition: opacity var(--transition-slow);
+        }
+
+        /* Dark: Space with nebulas */
+        .bg-space {
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 60%),
+                linear-gradient(180deg, #020617 0%, #0f172a 50%, #020617 100%);
+        }
+
+        .stars-layer {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,0.9), transparent);
+            background-repeat: repeat;
+            background-size: 200px 150px;
+            animation: stars-move 120s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes stars-move {
+            from { transform: translateY(0) translateX(0); }
+            to { transform: translateY(-300px) translateX(150px); }
+        }
+
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: nebula-float 20s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .nebula-1 {
+            width: 600px; height: 600px;
+            top: -10%; left: -5%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, transparent 70%);
+        }
+
+        .nebula-2 {
+            width: 500px; height: 500px;
+            bottom: -10%; right: -5%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.6) 0%, transparent 70%);
+            animation-delay: -7s;
+        }
+
+        .nebula-3 {
+            width: 400px; height: 400px;
+            top: 40%; left: 30%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.4) 0%, transparent 70%);
+            animation-delay: -14s;
+        }
+
+        @keyframes nebula-float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -20px) scale(1.05); }
+            50% { transform: translate(-20px, 30px) scale(0.95); }
+            75% { transform: translate(20px, 20px) scale(1.02); }
+        }
+
+        /* Light: Aurora gradient */
+        .bg-aurora {
+            background: 
+                linear-gradient(135deg, #dbeafe 0%, #e0e7ff 30%, #fce7f3 70%, #f0fdf4 100%);
+            opacity: 0;
+        }
+
+        .aurora-waves {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(139, 92, 246, 0.12) 0%, transparent 50%);
+            animation: aurora-shift 15s ease-in-out infinite;
+        }
+
+        @keyframes aurora-shift {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .dark .bg-space { opacity: 1; }
+        .dark .bg-aurora { opacity: 0; }
+        html:not(.dark) .bg-space { opacity: 0; }
+        html:not(.dark) .bg-aurora { opacity: 1; }
+
+        /* ============================================
+           GLASSMORPHISM 3D SYSTEM
+           ============================================ */
+        
+        .glass-card {
+            position: relative;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all var(--transition-normal) var(--ease-smooth);
+            transform-style: preserve-3d;
+            perspective: var(--perspective);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                transparent 40%,
+                transparent 60%,
+                rgba(255, 255, 255, 0.05) 100%
+            );
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.08),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+
+        .glass-card:hover::after {
+            left: 150%;
+        }
+
+        .glass-card:hover {
+            background: var(--bg-glass-hover);
+            border-color: var(--border-glow);
+            box-shadow: 
+                0 25px 50px -12px var(--shadow-color),
+                0 0 50px -15px var(--glow-color);
+        }
+
+        /* 3D Tilt Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform var(--transition-normal) var(--ease-smooth);
+        }
+
+        .tilt-card:hover {
+            transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(20px);
+        }
+
+        .tilt-card .tilt-content {
+            transform: translateZ(30px);
+            transition: transform var(--transition-normal);
+        }
+
+        /* Floating Icons */
+        .floating-icon {
+            position: absolute;
+            right: -0.5rem;
+            bottom: -0.5rem;
+            font-size: 5rem;
+            opacity: 0.04;
+            transform: rotate(12deg) translateZ(-10px);
+            transition: all var(--transition-slow) var(--ease-elastic);
+            pointer-events: none;
+            color: var(--text-primary);
+        }
+
+        .glass-card:hover .floating-icon {
+            transform: rotate(-5deg) translateZ(10px) scale(1.2);
+            opacity: 0.08;
+        }
+
+        /* ============================================
+           HEADER 3D
+           ============================================ */
+        
+        .header-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5.5rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .header-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        /* ============================================
+           NAVIGATION PILLS 3D
+           ============================================ */
+        
+        .nav-container {
+            display: flex;
+            gap: 0.375rem;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.1),
+                0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        html:not(.dark) .nav-container {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .nav-pill {
+            position: relative;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal) var(--ease-elastic);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .nav-pill::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--pill-gradient);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .nav-pill.active {
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            box-shadow: 
+                0 0 30px var(--pill-glow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        .nav-pill.active::before {
+            opacity: 1;
+        }
+
+        .nav-pill:not(.active):hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.02);
+        }
+
+        .nav-pill[data-state="piaui"] {
+            --pill-gradient: linear-gradient(135deg, #2563eb 0%, #00f3ff 100%);
+            --pill-glow: rgba(0, 243, 255, 0.5);
+        }
+
+        .nav-pill[data-state="maranhao"] {
+            --pill-gradient: linear-gradient(135deg, #7c3aed 0%, #d946ef 100%);
+            --pill-glow: rgba(217, 70, 239, 0.5);
+        }
+
+        .nav-pill[data-state="alagoas"] {
+            --pill-gradient: linear-gradient(135deg, #059669 0%, #34d399 100%);
+            --pill-glow: rgba(52, 211, 153, 0.5);
+        }
+
+        /* ============================================
+           BUTTONS 3D
+           ============================================ */
+        
+        .btn-3d {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            letter-spacing: 0.02em;
+            border: none;
+            border-radius: 0.875rem;
+            cursor: pointer;
+            transition: all var(--transition-normal) var(--ease-elastic);
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .btn-3d:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 
+                0 4px 20px rgba(8, 145, 178, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 
+                0 8px 30px rgba(8, 145, 178, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.4);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-glass);
+            border-color: var(--border-glow);
+            color: var(--text-primary);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #f43f5e 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Icon Button */
+        .icon-btn {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-normal) var(--ease-elastic);
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-glass);
+            border-color: var(--border-glow);
+            color: var(--text-primary);
+            transform: scale(1.1);
+        }
+
+        .icon-btn.danger:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #ef4444;
+        }
+
+        /* ============================================
+           INPUTS 3D
+           ============================================ */
+        
+        .input-group {
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-tertiary);
+            margin-bottom: 0.5rem;
+            padding-left: 0.25rem;
+        }
+
+        .input-3d {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 0.875rem;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all var(--transition-normal);
+            outline: none;
+        }
+
+        html:not(.dark) .input-3d {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .input-3d:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 
+                0 0 0 3px rgba(0, 243, 255, 0.1),
+                0 0 30px rgba(0, 243, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .input-3d.with-icon {
+            padding-left: 3rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-cyan);
+            transition: all var(--transition-normal);
+            pointer-events: none;
+        }
+
+        .input-group:focus-within .input-icon {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* ============================================
+           KPI CARDS
+           ============================================ */
+        
+        .kpi-card {
+            padding: 1.5rem;
+        }
+
+        .kpi-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-tertiary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .kpi-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .kpi-value.small {
+            font-size: 2rem;
+        }
+
+        /* Gradient Classes */
+        .gradient-cyan { background: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 100%); }
+        .gradient-purple { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); }
+        .gradient-green { background: linear-gradient(135deg, #4ade80 0%, #10b981 100%); }
+        .gradient-amber { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+        .gradient-pink { background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%); }
+
+        /* Progress Bar 3D */
+        .progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: inherit;
+            transition: width 1s var(--ease-elastic);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: progress-shine 2s linear infinite;
+        }
+
+        @keyframes progress-shine {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        .progress-fill.cyan {
+            background: linear-gradient(90deg, #22d3ee, #0ea5e9);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+        }
+
+        .progress-fill.amber {
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+
+        /* ============================================
+           TABLE 3D
+           ============================================ */
+        
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 1rem;
+        }
+
+        .table-3d {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .table-3d thead {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        html:not(.dark) .table-3d thead {
+            background: rgba(241, 245, 249, 0.9);
+        }
+
+        .table-3d th {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .table-3d tbody tr {
+            transition: all var(--transition-normal);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-3d tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        html:not(.dark) .table-3d tbody tr:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .table-3d td {
+            padding: 1rem 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .table-3d tbody tr:hover td:first-child {
+            color: var(--neon-cyan);
+            border-left: 3px solid var(--neon-cyan);
+            padding-left: calc(1.5rem - 3px);
+        }
+
+        /* Edit Button in Table */
+        .row-actions {
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .table-3d tbody tr:hover .row-actions {
+            opacity: 1;
+        }
+
+        /* ============================================
+           BADGES 3D
+           ============================================ */
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 0.5rem;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .badge-pending {
+            background: rgba(100, 116, 139, 0.15);
+            color: #94a3b8;
+            border-color: rgba(100, 116, 139, 0.3);
+        }
+
+        .badge-progress {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .badge-complete {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        /* ============================================
+           MODAL 3D
+           ============================================ */
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-3d {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 100px -20px var(--glow-color);
+            transform: scale(0.9) translateY(20px);
+            transition: transform var(--transition-normal) var(--ease-elastic);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.active .modal-3d {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .modal-close {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        /* ============================================
+           LOADING SPINNER 3D
+           ============================================ */
+        
+        .spinner-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .spinner-3d {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spinner-rotate 2s linear infinite;
+        }
+
+        .spinner-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-radius: 50%;
+        }
+
+        .spinner-ring:nth-child(1) {
+            border-top-color: var(--neon-cyan);
+            animation: spinner-spin 1s linear infinite;
+        }
+
+        .spinner-ring:nth-child(2) {
+            border-right-color: var(--neon-purple);
+            animation: spinner-spin 1s linear infinite reverse;
+            animation-delay: 0.1s;
+        }
+
+        .spinner-ring:nth-child(3) {
+            border-bottom-color: var(--neon-green);
+            animation: spinner-spin 2s linear infinite;
+        }
+
+        @keyframes spinner-rotate {
+            0% { transform: rotateX(0) rotateY(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        @keyframes spinner-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        
+        #toast-container {
+            position: fixed;
+            top: 6rem;
+            right: 1.5rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            pointer-events: none;
+        }
+
+        .toast {
+            position: relative;
+            padding: 1rem 1.25rem;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 0.875rem;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            pointer-events: auto;
+            animation: toast-in 0.4s var(--ease-elastic) forwards;
+            overflow: hidden;
+            min-width: 300px;
+            box-shadow: 0 10px 40px -10px var(--shadow-color);
+        }
+
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes toast-out {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100%); }
+        }
+
+        .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--toast-color);
+            border-radius: 0 0 0.875rem 0.875rem;
+            animation: toast-progress var(--toast-duration, 4s) linear forwards;
+        }
+
+        @keyframes toast-progress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        .toast.success { --toast-color: #10b981; border-left: 4px solid #10b981; }
+        .toast.error { --toast-color: #ef4444; border-left: 4px solid #ef4444; }
+        .toast.warning { --toast-color: #f59e0b; border-left: 4px solid #f59e0b; }
+        .toast.info { --toast-color: #3b82f6; border-left: 4px solid #3b82f6; }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--text-tertiary);
+            border-radius: 4px;
+            transition: background var(--transition-fast);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-cyan);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        
+        .animate-in {
+            animation: slide-up 0.6s var(--ease-elastic) forwards;
+            opacity: 0;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+        .animate-delay-5 { animation-delay: 0.5s; }
+
+        /* ============================================
+           UTILITIES
+           ============================================ */
+        
+        .hidden { display: none !important; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-display { font-family: 'Outfit', sans-serif; }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .form-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+        @media (max-width: 640px) {
+            .form-cols-2, .form-cols-3 { grid-template-columns: 1fr; }
+            .nav-pill { padding: 0.5rem 1rem; font-size: 0.75rem; }
+            .kpi-value { font-size: 2rem; }
+            .header-3d { padding: 0 1rem; }
+        }
+
+        /* Dot indicator */
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot.pulse {
+            animation: dot-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dot-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+        }
+
+        .divider-text {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-tertiary);
+        }
+    </style>
+</head>
+<body class="antialiased custom-scrollbar">
+
+    <!-- Animated Background -->
+    <div class="bg-layer bg-space">
+        <div class="stars-layer"></div>
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+    </div>
+    <div class="bg-layer bg-aurora">
+        <div class="aurora-waves"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-3d">
+        <div class="header-content">
+            <!-- Left -->
+            <div class="flex items-center gap-5">
+                {% if role == 'admin' or role == 'viewer' %}
+                <a href="/menu" class="flex items-center gap-3 group">
+                    <div class="icon-btn">
+                        <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                    <span class="text-sm font-medium hidden sm:block" style="color: var(--text-secondary);">Voltar</span>
+                </a>
+                <div class="h-8 w-px hidden sm:block" style="background: var(--border-color);"></div>
+                {% endif %}
+                <div>
+                    <h1 class="font-display font-bold text-xl lg:text-2xl tracking-tight" style="color: var(--text-primary);">
+                        CRONOGRAMA <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">2026</span>
+                    </h1>
+                    <p class="text-[9px] font-bold tracking-[0.25em] uppercase mt-0.5" style="color: var(--text-tertiary);">
+                        Gestão Integrada 3.0
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Right -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" id="theme-toggle" class="icon-btn" title="Alternar Tema">
+                    <i class="fas fa-sun text-yellow-400" id="theme-icon"></i>
+                </button>
+                
+                <!-- User Info -->
+                <div class="text-right hidden sm:block">
+                    <div class="text-sm font-bold" style="color: var(--text-primary);">{{ nome }}</div>
+                    <div class="text-[10px] font-black uppercase tracking-wider text-emerald-500">{{ role.upper() }}</div>
+                </div>
+                
+                <!-- Logout -->
+                <a href="/logout" class="icon-btn danger" title="Sair">
+                    <i class="fas fa-power-off"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1800px] mx-auto px-4 lg:px-8 pb-20" style="padding-top: 7rem;">
+        <div class="space-y-6">
+            
+            <!-- State Navigation -->
+            <div class="flex justify-center animate-in">
+                <div class="nav-container">
+                    <button onclick="setState('piaui')" id="btn-piaui" data-state="piaui" class="nav-pill">
+                        <i class="fas fa-map-marker-alt mr-2 text-xs"></i>Piauí
+                    </button>
+                    <button onclick="setState('maranhao')" id="btn-maranhao" data-state="maranhao" class="nav-pill">
+                        <i class="fas fa-map-marker-alt mr-2 text-xs"></i>Maranhão
+                    </button>
+                    <button onclick="setState('alagoas')" id="btn-alagoas" data-state="alagoas" class="nav-pill">
+                        <i class="fas fa-map-marker-alt mr-2 text-xs"></i>Alagoas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub Navigation (Piauí) -->
+            <div id="controls-piaui" class="flex justify-center animate-in animate-delay-1 hidden">
+                <div class="flex gap-2 p-1.5 rounded-xl" style="background: var(--bg-glass); border: 1px solid var(--border-color);">
+                    <button onclick="setSubType('fiscalizacao')" id="sub-pi-fisc" class="btn-3d btn-primary text-xs px-5 py-2">
+                        <i class="fas fa-search"></i> Fiscalização IP
+                    </button>
+                    <button onclick="setSubType('recontagem')" id="sub-pi-rec" class="btn-3d btn-ghost text-xs px-5 py-2">
+                        <i class="fas fa-redo"></i> Recontagem
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters Panel -->
+            <div class="glass-card p-6 animate-in animate-delay-2 tilt-card">
+                <div class="flex flex-col lg:flex-row gap-6 items-end">
+                    <!-- Date Picker -->
+                    <div class="w-full lg:w-auto flex-1">
+                        <label class="input-label">Período de Análise</label>
+                        <div class="input-group relative">
+                            <i class="fas fa-calendar-alt input-icon"></i>
+                            <input type="text" id="litepicker" class="input-3d with-icon cursor-pointer" placeholder="Selecione as datas..." readonly>
+                        </div>
+                    </div>
+                    
+                    <!-- Filters -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto flex-[2]">
+                        <div>
+                            <label class="input-label">Filtrar por Equipe</label>
+                            <select id="filter-colaborador" class="input-3d cursor-pointer">
+                                <option value="Todos">Todas as Equipes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="input-label">Filtrar por Município</label>
+                            <select id="filter-municipio" class="input-3d cursor-pointer">
+                                <option value="Todos">Todos os Municípios</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Apply Button -->
+                    <button onclick="applyFilters()" class="btn-3d btn-primary w-full lg:w-auto">
+                        <i class="fas fa-filter"></i>
+                        <span>Aplicar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+                <div class="glass-card kpi-card tilt-card animate-in animate-delay-3">
+                    <div class="floating-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <p class="kpi-label"><span class="dot bg-cyan-400"></span> Municípios</p>
+                    <p id="kpi-mun" class="kpi-value gradient-cyan">0</p>
+                </div>
+                
+                <div class="glass-card kpi-card tilt-card animate-in animate-delay-3">
+                    <div class="floating-icon"><i class="fas fa-crosshairs"></i></div>
+                    <p class="kpi-label"><span class="dot bg-purple-400"></span> Pontos (Postes)</p>
+                    <p id="kpi-qtd" class="kpi-value gradient-purple">0</p>
+                </div>
+                
+                <div class="glass-card kpi-card tilt-card animate-in animate-delay-3">
+                    <div class="floating-icon"><i class="fas fa-check-circle"></i></div>
+                    <p class="kpi-label"><span class="dot bg-emerald-400"></span> Concluídos</p>
+                    <p id="kpi-concluido" class="kpi-value gradient-green">0</p>
+                </div>
+                
+                <div class="glass-card kpi-card tilt-card animate-in animate-delay-3">
+                    <div class="floating-icon"><i class="fas fa-chart-line"></i></div>
+                    <p class="kpi-label"><span class="dot bg-amber-400 pulse"></span> Progresso</p>
+                    <p id="kpi-progresso" class="kpi-value gradient-amber">0%</p>
+                    <div class="progress-bar">
+                        <div id="bar-progresso" class="progress-fill amber" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lâmpadas KPIs (Alagoas) -->
+            <div id="kpi-lampadas-container" class="hidden animate-in animate-delay-4">
+                <div class="divider my-4">
+                    <div class="divider-line"></div>
+                    <span class="divider-text"><i class="far fa-lightbulb mr-2"></i>Dados de Lâmpadas</span>
+                    <div class="divider-line"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+                    <div class="glass-card kpi-card" style="border-top: 2px solid var(--text-tertiary);">
+                        <div class="floating-icon"><i class="far fa-lightbulb"></i></div>
+                        <p class="kpi-label"><span class="dot" style="background: var(--text-tertiary);"></span> Lâmpadas (Estimadas)</p>
+                        <p id="kpi-lamp-est" class="kpi-value small" style="color: var(--text-secondary); -webkit-text-fill-color: var(--text-secondary);">0</p>
+                        <p class="text-xs mt-2" style="color: var(--text-tertiary);">Encontradas em campo</p>
+                    </div>
+                    
+                    <div class="glass-card kpi-card" style="border-top: 2px solid var(--neon-pink);">
+                        <div class="floating-icon" style="color: var(--neon-pink);"><i class="fas fa-lightbulb"></i></div>
+                        <p class="kpi-label" style="color: var(--neon-pink);"><span class="dot pulse" style="background: var(--neon-pink);"></span> Lâmpadas (Medidas)</p>
+                        <p id="kpi-lamp-med" class="kpi-value small gradient-pink">0</p>
+                        <p class="text-xs mt-2" style="color: var(--neon-pink); opacity: 0.7;">Encontradas em campo</p>
+                    </div>
+                    
+                    <div class="glass-card kpi-card" style="border-top: 2px solid var(--neon-cyan);">
+                        <div class="floating-icon"><i class="fas fa-percentage"></i></div>
+                        <p class="kpi-label"><span class="dot" style="background: var(--neon-cyan);"></span> Percentual</p>
+                        <p id="kpi-lamp-pct" class="kpi-value small gradient-cyan">0%</p>
+                        <div class="progress-bar">
+                            <div id="bar-lamp-pct" class="progress-fill cyan" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6 animate-in animate-delay-4">
+                <!-- Status Chart -->
+                <div class="glass-card p-6 flex flex-col">
+                    <h2 class="text-lg font-bold flex items-center gap-3 mb-6" style="color: var(--text-primary);">
+                        <span class="w-1 h-6 rounded-full" style="background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink);"></span>
+                        Status Geral
+                    </h2>
+                    <div class="flex-1 flex items-center justify-center">
+                        <div class="relative w-[260px] h-[260px]">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="lg:col-span-2 glass-card p-6 flex flex-col">
+                    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                        <h2 class="text-lg font-bold flex items-center gap-3" style="color: var(--text-primary);">
+                            <span class="w-1 h-6 rounded-full" style="background: var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple);"></span>
+                            Pontos por Município
+                        </h2>
+                        <div class="flex gap-4 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-tertiary);">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded" style="background: var(--text-tertiary);"></div> Previsto
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded" style="background: #f59e0b; box-shadow: 0 0 8px #f59e0b;"></div> Realizado
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-x-auto custom-scrollbar pb-2">
+                        <div class="relative h-[320px] min-w-[800px]" id="munChartContainer">
+                            <canvas id="munChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="glass-card flex flex-col min-h-[500px] animate-in animate-delay-5">
+                <div class="p-6 flex flex-wrap justify-between items-center gap-4" style="border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.15);">
+                    <h2 class="text-lg font-bold flex items-center gap-3" style="color: var(--text-primary);">
+                        <span class="w-1 h-6 rounded-full" style="background: #6366f1; box-shadow: 0 0 15px #6366f1;"></span>
+                        Cronograma Detalhado
+                    </h2>
+                    <div class="flex items-center gap-3">
+                        <span id="row-count" class="badge badge-pending">0 registros</span>
+                        {% if role == 'admin' %}
+                        <button onclick="exportData()" class="btn-3d btn-ghost text-xs py-2 px-4">
+                            <i class="fas fa-download"></i> Exportar
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="flex-1 overflow-x-auto custom-scrollbar table-wrapper">
+                    <table class="table-3d">
+                        <thead>
+                            <tr>
+                                <th>Município</th>
+                                <th>Status</th>
+                                <th class="text-right">Previsto</th>
+                                <th class="text-right">Real</th>
+                                <th id="th-pct" class="text-right hidden" style="color: var(--neon-cyan);">Percentual</th>
+                                <th id="th-lamp-est" class="text-right hidden">Lâmp. Est.</th>
+                                <th id="th-lamp-med" class="text-right hidden" style="color: var(--neon-pink);">Lâmp. Med.</th>
+                                <th class="text-right">Fat. Qtd</th>
+                                <th class="text-center">Fat?</th>
+                                <th class="text-right">Início</th>
+                                <th class="text-right">Fim</th>
+                                <th>Equipe</th>
+                                {% if role == 'admin' %}
+                                <th class="text-center w-20">Ações</th>
+                                {% endif %}
+                            </tr>
+                

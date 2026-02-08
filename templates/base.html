@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestão 3.0{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        'neon-cyan': '#00f3ff',
+                        'neon-purple': '#bc13fe',
+                        'neon-green': '#0aff68',
+                        'neon-pink': '#ff2d95'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Theme CSS Centralizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    
+    <!-- Page Specific Styles -->
+    {% block styles %}{% endblock %}
+</head>
+<body class="antialiased custom-scrollbar">
+    
+    <!-- Animated Background -->
+    <div class="bg-container">
+        <!-- Dark Theme BG -->
+        <div class="bg-space">
+            <div class="stars"></div>
+            <div class="nebula nebula-1"></div>
+            <div class="nebula nebula-2"></div>
+            <div class="nebula nebula-3"></div>
+        </div>
+        <!-- Light Theme BG -->
+        <div class="bg-aurora">
+            <div class="aurora-wave"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-3d">
+        <div class="header-content">
+            <!-- Left Side -->
+            <div class="flex items-center gap-4">
+                {% block header_left %}
+                <a href="{{ url_for('menu') }}" class="flex items-center gap-3 group">
+                    <div class="icon-btn group-hover:bg-white/10">
+                        <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                    <span class="font-medium text-sm hidden sm:block" style="color: var(--text-secondary);">Voltar</span>
+                </a>
+                <div class="h-8 w-px hidden sm:block" style="background: var(--border-primary);"></div>
+                {% endblock %}
+                
+                <div>
+                    <h1 class="font-display font-bold text-xl tracking-tight" style="color: var(--text-primary);">
+                        {% block page_title %}GESTÃO <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">3.0</span>{% endblock %}
+                    </h1>
+                    <p class="text-[9px] font-bold tracking-[0.2em] uppercase" style="color: var(--text-tertiary);">
+                        {% block page_subtitle %}Sistema Integrado{% endblock %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Right Side -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle -->
+                <button data-theme-toggle class="icon-btn" title="Alternar Tema">
+                    <i class="fas fa-sun theme-icon text-yellow-400"></i>
+                </button>
+                
+                <!-- User Info -->
+                <div class="text-right hidden sm:block">
+                    <div class="text-sm font-bold" style="color: var(--text-primary);">{{ session.get('name', 'Usuário') }}</div>
+                    <div class="text-[10px] font-black uppercase tracking-wider text-emerald-500">{{ session.get('role', 'user').upper() }}</div>
+                </div>
+                
+                <!-- Logout -->
+                <a href="{{ url_for('logout') }}" class="icon-btn danger" title="Sair">
+                    <i class="fas fa-power-off"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-28 pb-20 px-4 lg:px-8 max-w-[1800px] mx-auto">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="modal-overlay" style="background: rgba(0,0,0,0.9);">
+        <div class="flex flex-col items-center gap-4">
+            <div class="spinner-3d">
+                <div class="spinner-3d-ring"></div>
+                <div class="spinner-3d-ring"></div>
+                <div class="spinner-3d-ring"></div>
+            </div>
+            <p class="text-sm font-bold tracking-[0.3em] uppercase animate-pulse" style="color: var(--neon-cyan);">
+                Carregando...
+            </p>
+        </div>
+    </div>
+
+    <!-- Theme JS Centralizado -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    
+    <!-- Loading Helper -->
+    <script>
+        function showLoading() {
+            document.getElementById('loading-overlay').classList.add('active');
+        }
+        function hideLoading() {
+            document.getElementById('loading-overlay').classList.remove('active');
+        }
+    </script>
+    
+    <!-- Page Specific Scripts -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>

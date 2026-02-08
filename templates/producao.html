@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produção de Analistas | Gestão 2.0</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        orbitron: ['Orbitron', 'sans-serif'], 
+                        space: ['Space Grotesk', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'] 
+                    },
+                    colors: { 
+                        'cyber-cyan': '#00f0ff',
+                        'cyber-magenta': '#ff00ff',
+                        'neon-blue': '#4d7cff',
+                        'neon-purple': '#a855f7',
+                        'void': '#030014',
+                        'deep-space': '#0a0a1f'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== CSS VARIABLES ==================== */
+        :root {
+            --perspective: 1500px;
+            --transition-smooth: cubic-bezier(0.23, 1, 0.320, 1);
+            --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --glow-cyan: rgba(0, 240, 255, 0.5);
+            --glow-purple: rgba(168, 85, 247, 0.5);
+            --glow-blue: rgba(77, 124, 255, 0.5);
+        }
+
+        /* ==================== BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh; 
+            overflow-x: hidden; 
+            transition: background-color 0.8s ease, color 0.5s ease;
+            perspective: var(--perspective);
+        }
+
+        /* ==================== DARK MODE ==================== */
+        .dark body { 
+            background: radial-gradient(ellipse at 50% 0%, #1a1a3e 0%, #0a0a1f 40%, #030014 100%);
+            color: #f0f0ff; 
+        }
+
+        /* ==================== LIGHT MODE ==================== */
+        html:not(.dark) body { 
+            background: linear-gradient(180deg, #f0f4ff 0%, #e8f0ff 50%, #dde8ff 100%);
+            color: #1a1a2e; 
+        }
+
+        /* ==================== 3D SPACE ENVIRONMENT ==================== */
+        .space-environment {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: opacity 0.8s ease;
+        }
+
+        html:not(.dark) .space-environment {
+            opacity: 0.2;
+        }
+
+        /* STARFIELD */
+        .starfield {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+        }
+
+        .star-layer {
+            position: absolute;
+            inset: -50%;
+            background-repeat: repeat;
+            transform-style: preserve-3d;
+        }
+
+        .star-layer-1 {
+            background-image: 
+                radial-gradient(1.5px 1.5px at 100px 150px, white 100%, transparent),
+                radial-gradient(1px 1px at 200px 250px, rgba(255,255,255,0.8) 100%, transparent),
+                radial-gradient(1.5px 1.5px at 300px 100px, white 100%, transparent);
+            background-size: 550px 550px;
+            animation: starfield-drift 150s linear infinite;
+            transform: translateZ(-400px) scale(2.5);
+            opacity: 0.6;
+        }
+
+        .star-layer-2 {
+            background-image: 
+                radial-gradient(2px 2px at 50px 80px, rgba(100,200,255,1) 100%, transparent),
+                radial-gradient(1.5px 1.5px at 180px 220px, white 100%, transparent),
+                radial-gradient(2px 2px at 320px 180px, rgba(255,180,100,1) 100%, transparent);
+            background-size: 400px 400px;
+            animation: starfield-drift 100s linear infinite reverse;
+            transform: translateZ(-200px) scale(1.8);
+            opacity: 0.7;
+        }
+
+        .star-layer-3 {
+            background-image: 
+                radial-gradient(2.5px 2.5px at 80px 120px, rgba(0,240,255,0.9) 100%, transparent),
+                radial-gradient(2px 2px at 250px 80px, rgba(255,100,200,0.9) 100%, transparent);
+            background-size: 600px 600px;
+            animation: starfield-drift 200s linear infinite;
+            transform: translateZ(-600px) scale(3);
+            opacity: 0.4;
+        }
+
+        @keyframes starfield-drift {
+            0% { transform: translateZ(var(--z, -400px)) scale(var(--scale, 2.5)) translate(0, 0); }
+            100% { transform: translateZ(var(--z, -400px)) scale(var(--scale, 2.5)) translate(-50%, -50%); }
+        }
+
+        /* NEBULA CLOUDS */
+        .nebula-container {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: nebula-pulse 20s ease-in-out infinite;
+        }
+
+        .nebula-1 {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(77, 124, 255, 0.4) 0%, transparent 70%);
+            top: -20%;
+            left: -15%;
+            animation-delay: 0s;
+        }
+
+        .nebula-2 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, transparent 70%);
+            bottom: -20%;
+            right: -10%;
+            animation-delay: -7s;
+        }
+
+        .nebula-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, transparent 70%);
+            top: 30%;
+            right: 20%;
+            animation-delay: -14s;
+        }
+
+        @keyframes nebula-pulse {
+            0%, 100% { 
+                transform: scale(1) translate(0, 0);
+                opacity: 0.6;
+            }
+            33% { 
+                transform: scale(1.1) translate(30px, -20px);
+                opacity: 0.8;
+            }
+            66% { 
+                transform: scale(0.95) translate(-20px, 30px);
+                opacity: 0.5;
+            }
+        }
+
+        /* GRID FLOOR */
+        .grid-floor {
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 50%;
+            background: 
+                linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            transform: rotateX(70deg) translateZ(-50px);
+            transform-origin: center top;
+            mask-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+        }
+
+        /* FLOATING PARTICLES */
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 240, 255, 0.6);
+            border-radius: 50%;
+            animation: particle-float linear infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-duration: 20s; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-duration: 25s; animation-delay: -5s; width: 3px; height: 3px; }
+        .particle:nth-child(3) { left: 30%; animation-duration: 18s; animation-delay: -10s; background: rgba(168, 85, 247, 0.6); }
+        .particle:nth-child(4) { left: 40%; animation-duration: 22s; animation-delay: -3s; width: 5px; height: 5px; }
+        .particle:nth-child(5) { left: 50%; animation-duration: 28s; animation-delay: -8s; }
+        .particle:nth-child(6) { left: 60%; animation-duration: 16s; animation-delay: -12s; background: rgba(255, 100, 200, 0.6); }
+        .particle:nth-child(7) { left: 70%; animation-duration: 24s; animation-delay: -2s; }
+        .particle:nth-child(8) { left: 80%; animation-duration: 20s; animation-delay: -15s; width: 6px; height: 6px; }
+        .particle:nth-child(9) { left: 90%; animation-duration: 26s; animation-delay: -7s; background: rgba(77, 124, 255, 0.6); }
+        .particle:nth-child(10) { left: 15%; animation-duration: 22s; animation-delay: -18s; }
+
+        @keyframes particle-float {
+            0% { 
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1;
+                transform: translateY(80vh) scale(1);
+            }
+            90% { 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-20vh) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* SCAN LINES */
+        .scan-lines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.02) 2px,
+                rgba(0, 0, 0, 0.02) 4px
+            );
+            pointer-events: none;
+        }
+
+        html:not(.dark) .scan-lines {
+            display: none;
+        }
+
+        /* ==================== HEADER 3D ==================== */
+        .header-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            animation: header-slide-down 0.8s var(--transition-smooth) forwards;
+        }
+
+        @keyframes header-slide-down {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-backdrop {
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .dark .header-backdrop {
+            background: linear-gradient(180deg, rgba(10,10,30,0.9) 0%, rgba(10,10,30,0.7) 100%);
+        }
+
+        html:not(.dark) .header-backdrop {
+            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border-bottom-color: rgba(0,0,0,0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Back Button 3D */
+        .back-btn-3d {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s var(--transition-smooth);
+            transform-style: preserve-3d;
+        }
+
+        .dark .back-btn-3d {
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        html:not(.dark) .back-btn-3d {
+            background: rgba(0,0,0,0.03);
+            color: rgba(0,0,0,0.6);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .back-btn-3d:hover {
+            transform: translateX(-5px) translateZ(10px);
+        }
+
+        .dark .back-btn-3d:hover {
+            background: rgba(0,240,255,0.1);
+            border-color: rgba(0,240,255,0.3);
+            color: #00f0ff;
+            box-shadow: 0 0 20px rgba(0,240,255,0.2);
+        }
+
+        html:not(.dark) .back-btn-3d:hover {
+            background: rgba(99,102,241,0.1);
+            border-color: rgba(99,102,241,0.3);
+            color: #6366f1;
+        }
+
+        .back-btn-3d i {
+            transition: transform 0.3s;
+        }
+
+        .back-btn-3d:hover i {
+            transform: translateX(-3px);
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(180deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+
+        html:not(.dark) .header-divider {
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,0.1), transparent);
+        }
+
+        .page-title-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .dark .page-title-header {
+            background: linear-gradient(90deg, #fff, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        html:not(.dark) .page-title-header {
+            color: #1a1a2e;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Theme Toggle 3D */
+        .theme-toggle-3d {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.4s var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .dark .theme-toggle-3d {
+            background: linear-gradient(145deg, rgba(30,30,60,0.8), rgba(15,15,40,0.8));
+            box-shadow: 
+                4px 4px 10px rgba(0,0,0,0.4),
+                -2px -2px 10px rgba(50,50,100,0.1),
+                inset 0 0 20px rgba(0,240,255,0.05);
+        }
+
+        html:not(.dark) .theme-toggle-3d {
+            background: linear-gradient(145deg, #ffffff, #e8e8f0);
+            box-shadow: 
+                4px 4px 10px rgba(0,0,0,0.08),
+                -2px -2px 10px rgba(255,255,255,0.9);
+        }
+
+        .theme-toggle-3d:hover {
+            transform: scale(1.1) rotateY(15deg);
+        }
+
+        .theme-toggle-3d i {
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .dark .theme-toggle-3d i { color: #fbbf24; }
+        html:not(.dark) .theme-toggle-3d i { color: #6366f1; }
+
+        /* User Profile */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .dark .user-profile {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        html:not(.dark) .user-profile {
+            background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .dark .user-name { color: #fff; }
+        html:not(.dark) .user-name { color: #1a1a2e; }
+
+        .user-status {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.4rem;
+        }
+
+        .dark .user-status { color: #10b981; }
+        html:not(.dark) .user-status { color: #059669; }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .logout-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .dark .logout-btn {
+            background: rgba(239,68,68,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        html:not(.dark) .logout-btn {
+            background: rgba(239,68,68,0.05);
+            color: rgba(0,0,0,0.4);
+        }
+
+        .logout-btn:hover {
+            background: rgba(239,68,68,0.2);
+            color: #ef4444;
+            transform: scale(1.1);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            min-height: 100vh;
+            padding: 120px 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ==================== SELECTION SECTION ==================== */
+        .selection-section {
+            animation: content-fade-up 0.8s var(--transition-smooth) 0.2s forwards;
+            opacity: 0;
+        }
+
+        @keyframes content-fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark .section-title {
+            background: linear-gradient(135deg, #fff 0%, #a0a0c0 50%, #00f0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        html:not(.dark) .section-title {
+            background: linear-gradient(135deg, #1a1a2e 0%, #4d7cff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .dark .section-subtitle { color: rgba(255,255,255,0.5); }
+        html:not(.dark) .section-subtitle { color: rgba(0,0,0,0.5); }
+
+        /* ==================== 3D TEAM CARDS ==================== */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            perspective: 1500px;
+        }
+
+        @media (max-width: 480px) {
+            .teams-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .team-card-3d {
+            position: relative;
+            height: 380px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            animation: card-entry 0.8s var(--transition-smooth) forwards;
+            opacity: 0;
+        }
+
+        .team-card-3d:nth-child(1) { animation-delay: 0.3s; }
+        .team-card-3d:nth-child(2) { animation-delay: 0.5s; }
+
+        @keyframes card-entry {
+            from {
+                opacity: 0;
+                transform: perspective(1500px) rotateY(-30deg) rotateX(10deg) translateZ(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: perspective(1500px) rotateY(0) rotateX(0) translateZ(0);
+            }
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.6s var(--transition-smooth);
+            transform-style: preserve-3d;
+        }
+
+        .team-card-3d:hover .card-inner {
+            transform: translateY(-15px) translateZ(40px) rotateX(5deg);
+        }
+
+        /* Card Background Layers */
+        .card-bg-layer {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+        }
+
+        .card-glass {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .dark .card-glass {
+            background: linear-gradient(
+                145deg,
+                rgba(25, 25, 60, 0.7) 0%,
+                rgba(15, 15, 40, 0.9) 100%
+            );
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        html:not(.dark) .card-glass {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(245, 245, 255, 0.95) 100%
+            );
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 20px 60px -20px rgba(0,0,0,0.15);
+        }
+
+        /* Animated Border */
+        .card-border-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 2px;
+            background: linear-gradient(
+                var(--border-angle, 0deg),
+                var(--card-color-1) 0%,
+                transparent 40%,
+                transparent 60%,
+                var(--card-color-2) 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+            animation: border-rotate 4s linear infinite;
+        }
+
+        @keyframes border-rotate {
+            to { --border-angle: 360deg; }
+        }
+
+        @property --border-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        .team-card-3d:hover .card-border-glow {
+            opacity: 1;
+        }
+
+        /* Card Glow Effect */
+        .card-glow {
+            position: absolute;
+            inset: -50%;
+            background: radial-gradient(
+                circle at 50% 50%,
+                var(--card-glow-color) 0%,
+                transparent 50%
+            );
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .team-card-3d:hover .card-glow {
+            opacity: 0.15;
+        }
+
+        /* Card Content */
+        .card-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 3D Icon Container */
+        .icon-container-3d {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 2rem;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .icon-box-3d {
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--icon-gradient);
+            box-shadow: 
+                0 20px 40px -15px var(--icon-shadow),
+                inset 0 -8px 20px rgba(0,0,0,0.3),
+                inset 0 8px 20px rgba(255,255,255,0.1);
+            transition: all 0.5s var(--transition-bounce);
+            transform-style: preserve-3d;
+        }
+
+        .icon-box-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 50%);
+        }
+
+        .icon-box-3d i {
+            font-size: 2.5rem;
+            color: white;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            transition: transform 0.5s;
+        }
+
+        .team-card-3d:hover .icon-box-3d {
+            transform: rotateY(20deg) rotateX(-15deg) translateZ(30px) scale(1.1);
+        }
+
+        .team-card-3d:hover .icon-box-3d i {
+            transform: scale(1.1);
+        }
+
+        /* Icon Reflection */
+        .icon-reflection {
+            position: absolute;
+            bottom: -20px;
+            left: 10%;
+            width: 80%;
+            height: 30px;
+            background: var(--icon-shadow);
+            filter: blur(20px);
+            border-radius: 50%;
+            opacity: 0.4;
+            transform: translateZ(-30px);
+        }
+
+        /* Card Typography */
+        .card-team-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .dark .card-team-name { color: #fff; }
+        html:not(.dark) .card-team-name { color: #1a1a2e; }
+
+        .team-card-3d:hover .card-team-name {
+            color: var(--card-accent);
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            flex: 1;
+        }
+
+        .dark .card-description { color: rgba(255,255,255,0.6); }
+        html:not(.dark) .card-description { color: rgba(0,0,0,0.6); }
+
+        /* Card Stats */
+        .card-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        html:not(.dark) .card-stats {
+            border-top-color: rgba(0,0,0,0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--card-accent);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        .dark .stat-label { color: rgba(255,255,255,0.4); }
+        html:not(.dark) .stat-label { color: rgba(0,0,0,0.4); }
+
+        /* Card Footer */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+
+        .card-action-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--card-accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-action-text i {
+            transition: transform 0.3s;
+        }
+
+        .team-card-3d:hover .card-action-text i {
+            transform: translateX(5px);
+        }
+
+        .card-action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark .card-action-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        html:not(.dark) .card-action-btn {
+            background: rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .card-action-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--card-accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .team-card-3d:hover .card-action-btn::before {
+            opacity: 1;
+        }
+
+        .card-action-btn i {
+            position: relative;
+            z-index: 2;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .dark .card-action-btn i { color: rgba(255,255,255,0.5); }
+        html:not(.dark) .card-action-btn i { color: rgba(0,0,0,0.4); }
+
+        .team-card-3d:hover .card-action-btn i {
+            color: white;
+            transform: translateX(3px);
+        }
+
+        /* Shine Effect */
+        .card-shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,0.1),
+                transparent
+            );
+            transform: skewX(-20deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+
+        .team-card-3d:hover .card-shine {
+            left: 150%;
+        }
+
+        /* ==================== CARD VARIANTS ==================== */
+        /* Hercules Card */
+        .card-hercules {
+            --card-color-1: #4d7cff;
+            --card-color-2: #00f0ff;
+            --card-accent: #4d7cff;
+            --card-glow-color: rgba(77, 124, 255, 0.3);
+            --icon-gradient: linear-gradient(135deg, #4d7cff 0%, #00b4ff 100%);
+            --icon-shadow: rgba(77, 124, 255, 0.5);
+        }
+
+        /* Ingrid Card */
+        .card-ingrid {
+            --card-color-1: #a855f7;
+            --card-color-2: #ec4899;
+            --card-accent: #a855f7;
+            --card-glow-color: rgba(168, 85, 247, 0.3);
+            --icon-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            --icon-shadow: rgba(168, 85, 247, 0.5);
+        }
+
+        /* ==================== BI CONTAINER ==================== */
+        .bi-container {
+            animation: content-fade-up 0.6s var(--transition-smooth) forwards;
+        }
+
+        .bi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-to-selection {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+        }
+
+        .dark .back-to-selection {
+            color: rgba(255,255,255,0.6);
+        }
+
+        html:not(.dark) .back-to-selection {
+            color: rgba(0,0,0,0.6);
+        }
+
+        .back-to-selection:hover {
+            background: rgba(0,240,255,0.1);
+        }
+
+        .dark .back-to-selection:hover {
+            color: #00f0ff;
+        }
+
+        html:not(.dark) .back-to-selection:hover {
+            color: #6366f1;
+            background: rgba(99,102,241,0.1);
+        }
+
+        .back-to-selection i {
+            transition: transform 0.3s;
+        }
+
+        .back-to-selection:hover i {
+            transform: translateX(-4px);
+        }
+
+        .bi-team-indicator {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 14px;
+        }
+
+        .dark .bi-team-indicator {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        html:not(.dark) .bi-team-indicator {
+            background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .team-indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        .team-indicator-dot.hercules { background: #4d7cff; }
+        .team-indicator-dot.ingrid { background: #a855f7; }
+
+        .team-indicator-name {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .dark .team-indicator-name { color: #fff; }
+        html:not(.dark) .team-indicator-name { color: #1a1a2e; }
+
+        /* BI Frame Wrapper */
+        .bi-frame-wrapper {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            min-height: 600px;
+            border-radius: 24px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .bi-frame-glass {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+        }
+
+        .dark .bi-frame-glass {
+            background: rgba(15, 15, 40, 0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 
+                0 25px 60px -20px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        html:not(.dark) .bi-frame-glass {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 25px 60px -20px rgba(0,0,0,0.1);
+        }
+
+        .bi-frame-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            padding: 4px;
+        }
+
+        .bi-frame-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+            background: white;
+        }
+
+        /* Under Construction State */
+        .under-construction {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .construction-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            animation: float-gentle 4s ease-in-out infinite;
+        }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .dark .construction-icon {
+            background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2));
+            border: 2px dashed rgba(168,85,247,0.3);
+        }
+
+        html:not(.dark) .construction-icon {
+            background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(236,72,153,0.1));
+            border: 2px dashed rgba(168,85,247,0.3);
+        }
+
+        .construction-icon i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .construction-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .dark .construction-title { color: #fff; }
+        html:not(.dark) .construction-title { color: #1a1a2e; }
+
+        .construction-text {
+            font-size: 1rem;
+            max-width: 400px;
+            line-height: 1.8;
+        }
+
+        .dark .construction-text { color: rgba(255,255,255,0.5); }
+        html:not(.dark) .construction-text { color: rgba(0,0,0,0.5); }
+
+        .construction-progress {
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(168,85,247,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 65%;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            border-radius: 3px;
+            animation: progress-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes progress-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            margin-top: 0.75rem;
+            color: #a855f7;
+            font-weight: 600;
+        }
+
+        /* ==================== UTILITIES ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .header-3d {
+                padding: 0 1rem;
+            }
+
+            .back-btn-3d span {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .main-content {
+                padding: 100px 1rem 3rem;
+            }
+
+            .teams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-card-3d {
+                height: auto;
+                min-height: 320px;
+            }
+
+            .card-content {
+                padding: 1.5rem;
+            }
+
+            .icon-container-3d {
+                width: 70px;
+                height: 70px;
+            }
+
+            .card-team-name {
+                font-size: 1.3rem;
+            }
+
+            .bi-frame-wrapper {
+                height: 70vh;
+                min-height: 500px;
+            }
+
+            .bi-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* ==================== ACCESSIBILITY ==================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus States */
+        .team-card-3d:focus-visible,
+        .back-btn-3d:focus-visible,
+        .theme-toggle-3d:focus-visible,
+        .logout-btn:focus-visible,
+        .back-to-selection:focus-visible {
+            outline: 2px solid #00f0ff;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 3D Space Environment -->
+    <div class="space-environment">
+        <div class="starfield">
+            <div class="star-layer star-layer-1"></div>
+            <div class="star-layer star-layer-2"></div>
+            <div class="star-layer star-layer-3"></div>
+        </div>
+
+        <div class="nebula-container">
+            <div class="nebula nebula-1"></div>
+            <div class="nebula nebula-2"></div>
+            <div class="nebula nebula-3"></div>
+        </div>
+
+        <div class="grid-floor"></div>
+
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="scan-lines"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-3d">
+        <div class="header-backdrop"></div>
+
+        <div class="header-left">
+            <a href="/menu" class="back-btn-3d">
+                <i class="fas fa-arrow-left"></i>
+                <span>Voltar ao Menu</span>
+            </a>
+            <div class="header-divider"></div>
+            <h1 class="page-title-header">PRODUÇÃO</h1>
+        </div>
+
+        <div class="header-right">
+            <button class="theme-toggle-3d" onclick="toggleTheme()" title="Alternar tema">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-name">{{ nome }}</div>
+                    <div class="user-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </div>
+                </div>
+            </div>
+
+            <a href="/logout" class="logout-btn" title="Sair">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Team Selection Section -->
+        <section id="selection-section" class="selection-section">
+            <div class="section-header">
+                <h2 class="section-title">SELECIONE A EQUIPE</h2>
+                <p class="section-subtitle">
+                    Escolha qual painel de Business Intelligence você deseja visualizar para acompanhar métricas e desempenho.
+                </p>
+            </div>
+
+            <div class="teams-grid">
+                <!-- Hercules Team Card -->
+                <div class="team-card-3d card-hercules" onclick="showBI('hercules')" tabindex="0" role="button" aria-label="Acessar painel da Equipe Hércules">
+                    <div class="card-inner">
+                        <div class="card-bg-layer card-glass"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-glow"></div>
+                        <div class="card-shine"></div>
+
+                        <div class="card-content">
+                            <div class="icon-container-3d">
+                                <div class="icon-box-3d">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div class="icon-reflection"></div>
+                            </div>
+
+                            <h3 class="card-team-name">Equipe Hércules</h3>
+                            <p class="card-description">
+                                Dashboard completo de produtividade e performance. Acompanhe KPIs, metas e indicadores de desempenho em tempo real.
+                            </p>
+
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">98%</div>
+                                    <div class="stat-label">Eficiência</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">2.4k</div>
+                                    <div class="stat-label">Processos</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Membros</div>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <span class="card-action-text">
+                                    Acessar Dashboard
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                                <div class="card-action-btn">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingrid Team Card -->
+                <div class="team-card-3d card-ingrid" onclick="showBI('ingrid')" tabindex="0" role="button" aria-label="Acessar painel da Equipe Ingrid">
+                    <div class="card-inner">
+                        <div class="card-bg-layer card-glass"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-glow"></div>
+                        <div class="card-shine"></div>
+
+                        <div class="card-content">
+                            <div class="icon-container-3d">
+                                <div class="icon-box-3d">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <div class="icon-reflection"></div>
+                            </div>
+
+                            <h3 class="card-team-name">Equipe Ingrid</h3>
+                            <p class="card-description">
+                                Visualização avançada de qualidade e produção. Métricas detalhadas e análises de desempenho da equipe.
+                            </p>
+
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">95%</div>
+                                    <div class="stat-label">Qualidade</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">1.8k</div>
+                                    <div class="stat-label">Análises</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">10</div>
+                                    <div class="stat-label">Membros</div>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <span class="card-action-text">
+                                    Acessar Dashboard
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                                <div class="card-action-btn">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BI Container Section -->
+        <section id="bi-container" class="bi-container hidden">
+            <div class="bi-header">
+                <button class="back-to-selection" onclick="backToSelection()">
+                    <i class="fas fa-chevron-left"></i>
+                    <span>Trocar Equipe</span>
+                </button>
+
+                <div class="bi-team-indicator" id="team-indicator">
+                    <div class="team-indicator-dot" id="indicator-dot"></div>
+                    <span class="team-indicator-name" id="indicator-name">Equipe</span>
+                </div>
+            </div>
+
+            <!-- Hercules BI Frame -->
+            <div id="bi-hercules" class="bi-frame-wrapper hidden">
+                <div class="bi-frame-glass"></div>
+                <div class="bi-frame-content">
+                    <iframe 
+                        src="https://lookerstudio.google.com/embed/reporting/63259a58-031d-40f0-8306-0ba91c55d8dc/page/p_qfuank2ivd" 
+                        frameborder="0" 
+                        allowfullscreen 
+                        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Ingrid BI Frame (Under Construction) -->
+            <div id="bi-ingrid" class="bi-frame-wrapper hidden">
+                <div class="bi-frame-glass"></div>
+                <div class="bi-frame-content">
+                    <div class="under-construction">
+                        <div class="construction-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h2 class="construction-title">Em Construção</h2>
+                        <p class="construction-text">
+                            O painel de Business Intelligence da Equipe Ingrid está sendo desenvolvido e estará disponível em breve com todas as métricas e análises.
+                        </p>
+                        <div class="construction-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <p class="progress-text">65% Concluído</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ==================== DOM ELEMENTS ====================
+        const selectionSection = document.getElementById('selection-section');
+        const biContainer = document.getElementById('bi-container');
+        const biHercules = document.getElementById('bi-hercules');
+        const biIngrid = document.getElementById('bi-ingrid');
+        const indicatorDot = document.getElementById('indicator-dot');
+        const indicatorName = document.getElementById('indicator-name');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        // ==================== NAVIGATION ====================
+        function showBI(team) {
+            // Hide selection, show BI container
+            selectionSection.classList.add('hidden');
+            biContainer.classList.remove('hidden');
+            
+            // Hide all BI frames
+            biHercules.classList.add('hidden');
+            biIngrid.classList.add('hidden');
+            
+            // Show selected team's BI
+            if (team === 'hercules') {
+                biHercules.classList.remove('hidden');
+                indicatorDot.className = 'team-indicator-dot hercules';
+                indicatorName.textContent = 'Equipe Hércules';
+            } else {
+                biIngrid.classList.remove('hidden');
+                indicatorDot.className = 'team-indicator-dot ingrid';
+                indicatorName.textContent = 'Equipe Ingrid';
+            }
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Save last selected team
+            localStorage.setItem('lastTeam', team);
+        }
+
+        function backToSelection() {
+            biContainer.classList.add('hidden');
+            selectionSection.classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== THEME TOGGLE ====================
+        function toggleTheme() {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            // Check saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                html.classList.remove('dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                html.classList.add('dark');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+
+            // Add keyboard navigation for cards
+            document.querySelectorAll('.team-card-3d').forEach(card => {
+                card.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        card.click();
+                    }
+                });
+            });
+
+            // Add 3D tilt effect on mouse move
+            document.querySelectorAll('.team-card-3d').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+                    
+                    card.querySelector('.card-inner').style.transform = 
+                        `translateY(-15px) translateZ(40px) rotateX(${5 - rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.querySelector('.card-inner').style.transform = '';
+                });
+            });
+        }
+
+        // Run initialization
+        init();
+
+        // ==================== CONSOLE EASTER EGG ====================
+        console.log('%c🚀 Produção de Analistas | Gestão 2.0', 
+            'color: #00f0ff; font-size: 20px; font-weight: bold;');
+        console.log('%cDashboard de alta performance para análise de equipes.', 
+            'color: #a855f7; font-size: 12px;');
+    </script>
+
+</body>
+</html>

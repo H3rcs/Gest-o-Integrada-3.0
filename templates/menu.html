@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Comando | Gestão Integrada 2.0</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        orbitron: ['Orbitron', 'sans-serif'], 
+                        space: ['Space Grotesk', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'] 
+                    },
+                    colors: { 
+                        'cyber-cyan': '#00f0ff',
+                        'cyber-magenta': '#ff00ff',
+                        'cyber-yellow': '#ffff00',
+                        'neon-blue': '#4d7cff',
+                        'neon-purple': '#a855f7',
+                        'void': '#030014',
+                        'deep-space': '#0a0a1f'
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== CSS VARIABLES ==================== */
+        :root {
+            --perspective: 1200px;
+            --card-depth: 60px;
+            --glow-intensity: 0.6;
+            --rotation-max: 15deg;
+            --transition-smooth: cubic-bezier(0.23, 1, 0.320, 1);
+            --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* ==================== BASE STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Space Grotesk', sans-serif; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+            transition: background-color 0.8s ease, color 0.5s ease;
+            perspective: var(--perspective);
+            perspective-origin: center;
+        }
+
+        /* ==================== DARK MODE BACKGROUND ==================== */
+        .dark body { 
+            background: radial-gradient(ellipse at 50% 0%, #1a1a3e 0%, #0a0a1f 40%, #030014 100%);
+            color: #f0f0ff; 
+        }
+
+        /* ==================== LIGHT MODE BACKGROUND ==================== */
+        html:not(.dark) body { 
+            background: linear-gradient(180deg, #f0f4ff 0%, #e8f0ff 50%, #dde8ff 100%);
+            color: #1a1a2e; 
+        }
+
+        /* ==================== 3D SPACE ENVIRONMENT ==================== */
+        .space-environment {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        /* STARFIELD LAYERS - Parallax 3D */
+        .starfield {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+        }
+
+        .star-layer {
+            position: absolute;
+            inset: -50%;
+            background-repeat: repeat;
+            transform-style: preserve-3d;
+        }
+
+        .star-layer-1 {
+            background-image: 
+                radial-gradient(1px 1px at 20% 30%, white 100%, transparent),
+                radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.8) 100%, transparent),
+                radial-gradient(1px 1px at 60% 20%, white 100%, transparent),
+                radial-gradient(1.5px 1.5px at 80% 50%, rgba(200,220,255,1) 100%, transparent);
+            background-size: 400px 400px;
+            animation: starfield-move-1 120s linear infinite;
+            transform: translateZ(-300px) scale(2);
+            opacity: 0.7;
+        }
+
+        .star-layer-2 {
+            background-image: 
+                radial-gradient(1.5px 1.5px at 25% 45%, rgba(100,180,255,1) 100%, transparent),
+                radial-gradient(1px 1px at 55% 85%, white 100%, transparent),
+                radial-gradient(2px 2px at 75% 15%, rgba(255,200,100,1) 100%, transparent);
+            background-size: 300px 300px;
+            animation: starfield-move-2 80s linear infinite;
+            transform: translateZ(-150px) scale(1.5);
+            opacity: 0.8;
+        }
+
+        .star-layer-3 {
+            background-image: 
+                radial-gradient(2px 2px at 15% 65%, rgba(0,240,255,1) 100%, transparent),
+                radial-gradient(2.5px 2.5px at 45% 25%, rgba(255,100,200,1) 100%, transparent),
+                radial-gradient(1.5px 1.5px at 85% 75%, white 100%, transparent);
+            background-size: 500px 500px;
+            animation: starfield-move-3 200s linear infinite;
+            transform: translateZ(-500px) scale(3);
+            opacity: 0.5;
+        }
+
+        /* NEBULA CLOUDS - 3D Floating */
+        .nebula-container {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+
+        .nebula-3d {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            transform-style: preserve-3d;
+            animation: nebula-float 25s ease-in-out infinite;
+        }
+
+        .nebula-1 {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(100, 50, 255, 0.4) 0%, rgba(50, 0, 150, 0.1) 50%, transparent 70%);
+            top: -20%;
+            left: -15%;
+            transform: translateZ(-200px);
+            animation-delay: 0s;
+        }
+
+        .nebula-2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.35) 0%, rgba(0, 100, 200, 0.1) 50%, transparent 70%);
+            bottom: -15%;
+            right: -10%;
+            transform: translateZ(-150px);
+            animation-delay: -8s;
+        }
+
+        .nebula-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 0, 150, 0.3) 0%, rgba(150, 0, 100, 0.1) 50%, transparent 70%);
+            top: 40%;
+            right: 20%;
+            transform: translateZ(-250px);
+            animation-delay: -15s;
+        }
+
+        .nebula-4 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 200, 0, 0.25) 0%, rgba(200, 100, 0, 0.1) 50%, transparent 70%);
+            bottom: 30%;
+            left: 10%;
+            transform: translateZ(-180px);
+            animation-delay: -20s;
+        }
+
+        /* FLOATING 3D GEOMETRIC SHAPES */
+        .geo-shapes {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+
+        .geo-shape {
+            position: absolute;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            transform-style: preserve-3d;
+            animation: geo-float 20s ease-in-out infinite;
+        }
+
+        .geo-cube {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            left: 8%;
+            transform: translateZ(100px) rotateX(45deg) rotateY(45deg);
+            animation: geo-cube-spin 30s linear infinite;
+        }
+
+        .geo-octahedron {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            right: 12%;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            background: linear-gradient(135deg, rgba(255,0,200,0.2), rgba(100,0,255,0.2));
+            transform: translateZ(80px);
+            animation: geo-spin 25s linear infinite reverse;
+        }
+
+        .geo-ring {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 5%;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            transform: translateZ(60px) rotateX(70deg);
+            animation: geo-ring-pulse 8s ease-in-out infinite;
+        }
+
+        .geo-triangle {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid rgba(255, 200, 0, 0.15);
+            top: 25%;
+            right: 8%;
+            transform: translateZ(90px);
+            animation: geo-float 15s ease-in-out infinite;
+        }
+
+        /* GRID FLOOR - 3D Perspective */
+        .grid-floor {
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 60%;
+            background: 
+                linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(75deg) translateZ(-100px);
+            transform-origin: center top;
+            mask-image: linear-gradient(to top, black 0%, transparent 80%);
+            -webkit-mask-image: linear-gradient(to top, black 0%, transparent 80%);
+            animation: grid-pulse 4s ease-in-out infinite;
+        }
+
+        /* SCAN LINES */
+        .scan-lines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* LIGHT MODE OVERRIDES */
+        html:not(.dark) .space-environment {
+            opacity: 0.3;
+        }
+
+        html:not(.dark) .nebula-1 {
+            background: radial-gradient(circle, rgba(100, 150, 255, 0.3) 0%, transparent 70%);
+        }
+
+        html:not(.dark) .nebula-2 {
+            background: radial-gradient(circle, rgba(150, 100, 255, 0.25) 0%, transparent 70%);
+        }
+
+        html:not(.dark) .grid-floor {
+            background: 
+                linear-gradient(90deg, rgba(100,100,200,0.05) 1px, transparent 1px),
+                linear-gradient(rgba(100,100,200,0.05) 1px, transparent 1px);
+        }
+
+        html:not(.dark) .scan-lines {
+            display: none;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes starfield-move-1 {
+            0% { transform: translateZ(-300px) scale(2) translateY(0) translateX(0); }
+            100% { transform: translateZ(-300px) scale(2) translateY(-100%) translateX(-50%); }
+        }
+
+        @keyframes starfield-move-2 {
+            0% { transform: translateZ(-150px) scale(1.5) translateY(0) translateX(0); }
+            100% { transform: translateZ(-150px) scale(1.5) translateY(-100%) translateX(30%); }
+        }
+
+        @keyframes starfield-move-3 {
+            0% { transform: translateZ(-500px) scale(3) translateY(0); }
+            100% { transform: translateZ(-500px) scale(3) translateY(-100%); }
+        }
+
+        @keyframes nebula-float {
+            0%, 100% { 
+                transform: translateZ(var(--z, -200px)) translateY(0) translateX(0) scale(1); 
+                opacity: 0.6;
+            }
+            25% { 
+                transform: translateZ(var(--z, -200px)) translateY(-30px) translateX(20px) scale(1.05); 
+            }
+            50% { 
+                transform: translateZ(var(--z, -200px)) translateY(-10px) translateX(-15px) scale(0.95); 
+                opacity: 0.8;
+            }
+            75% { 
+                transform: translateZ(var(--z, -200px)) translateY(20px) translateX(10px) scale(1.02); 
+            }
+        }
+
+        @keyframes geo-cube-spin {
+            0% { transform: translateZ(100px) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: translateZ(100px) rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        @keyframes geo-spin {
+            0% { transform: translateZ(80px) rotate(0deg); }
+            100% { transform: translateZ(80px) rotate(360deg); }
+        }
+
+        @keyframes geo-ring-pulse {
+            0%, 100% { 
+                transform: translateZ(60px) rotateX(70deg) scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateZ(60px) rotateX(70deg) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes geo-float {
+            0%, 100% { transform: translateZ(var(--z, 90px)) translateY(0); }
+            50% { transform: translateZ(var(--z, 90px)) translateY(-30px); }
+        }
+
+        @keyframes grid-pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes holographic-shift {
+            0%, 100% { 
+                background-position: 0% 50%;
+                filter: hue-rotate(0deg);
+            }
+            50% { 
+                background-position: 100% 50%;
+                filter: hue-rotate(15deg);
+            }
+        }
+
+        @keyframes card-glow-pulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 20px var(--glow-color, rgba(0,240,255,0.2)),
+                    0 0 40px var(--glow-color, rgba(0,240,255,0.1)),
+                    0 25px 50px -20px rgba(0,0,0,0.5);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 30px var(--glow-color, rgba(0,240,255,0.3)),
+                    0 0 60px var(--glow-color, rgba(0,240,255,0.15)),
+                    0 25px 50px -20px rgba(0,0,0,0.5);
+            }
+        }
+
+        @keyframes border-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes icon-hover-3d {
+            0% { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+            25% { transform: rotateY(15deg) rotateX(-10deg) scale(1.1); }
+            50% { transform: rotateY(0deg) rotateX(0deg) scale(1.15); }
+            75% { transform: rotateY(-15deg) rotateX(10deg) scale(1.1); }
+            100% { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+        }
+
+        @keyframes shine-sweep {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(200%) skewX(-15deg); }
+        }
+
+        @keyframes float-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes entry-3d {
+            0% { 
+                opacity: 0; 
+                transform: perspective(1000px) rotateX(-30deg) rotateY(20deg) translateY(100px) translateZ(-200px) scale(0.5);
+                filter: blur(10px);
+            }
+            60% {
+                transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(-20px) translateZ(30px) scale(1.02);
+            }
+            100% { 
+                opacity: 1; 
+                transform: perspective(1000px) rotateX(0) rotateY(0) translateY(0) translateZ(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes header-slide {
+            0% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes data-stream {
+            0% { transform: translateY(100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100%); opacity: 0; }
+        }
+
+        /* ==================== HEADER ==================== */
+        .header-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            animation: header-slide 0.8s var(--transition-smooth) forwards;
+        }
+
+        .header-backdrop {
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .dark .header-backdrop {
+            background: linear-gradient(180deg, rgba(10,10,30,0.9) 0%, rgba(10,10,30,0.7) 100%);
+        }
+
+        html:not(.dark) .header-backdrop {
+            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 100%);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* LOGO 3D */
+        .logo-3d-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform-style: preserve-3d;
+        }
+
+        .logo-cube {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: logo-rotate 20s linear infinite;
+            cursor: pointer;
+        }
+
+        .logo-cube:hover {
+            animation-play-state: paused;
+        }
+
+        .logo-cube-face {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            border: 1px solid rgba(0,240,255,0.3);
+            background: linear-gradient(135deg, rgba(0,100,255,0.8) 0%, rgba(100,0,255,0.8) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-front { transform: translateZ(25px); }
+        .logo-back { transform: rotateY(180deg) translateZ(25px); }
+        .logo-right { transform: rotateY(90deg) translateZ(25px); }
+        .logo-left { transform: rotateY(-90deg) translateZ(25px); }
+        .logo-top { transform: rotateX(90deg) translateZ(25px); }
+        .logo-bottom { transform: rotateX(-90deg) translateZ(25px); }
+
+        @keyframes logo-rotate {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .brand-text-3d {
+            position: relative;
+        }
+
+        .brand-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #00f0ff 0%, #a855f7 50%, #ff0080 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: holographic-shift 5s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0,240,255,0.5);
+        }
+
+        html:not(.dark) .brand-title {
+            background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .brand-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        .dark .brand-subtitle { color: #00f0ff; }
+        html:not(.dark) .brand-subtitle { color: #6366f1; }
+
+        /* HEADER ACTIONS */
+        .header-actions {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle-3d {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.4s var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .dark .theme-toggle-3d {
+            background: linear-gradient(145deg, #1a1a3e 0%, #0f0f2a 100%);
+            box-shadow: 
+                5px 5px 15px rgba(0,0,0,0.5),
+                -5px -5px 15px rgba(50,50,100,0.1),
+                inset 0 0 20px rgba(0,240,255,0.1);
+        }
+
+        html:not(.dark) .theme-toggle-3d {
+            background: linear-gradient(145deg, #ffffff 0%, #e8e8f0 100%);
+            box-shadow: 
+                5px 5px 15px rgba(0,0,0,0.1),
+                -5px -5px 15px rgba(255,255,255,0.8);
+        }
+
+        .theme-toggle-3d:hover {
+            transform: scale(1.1) rotateY(10deg);
+        }
+
+        .theme-toggle-3d i {
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .dark .theme-toggle-3d i { color: #fbbf24; }
+        html:not(.dark) .theme-toggle-3d i { color: #6366f1; }
+
+        /* USER PROFILE 3D */
+        .user-profile-3d {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+            transform-style: preserve-3d;
+        }
+
+        .dark .user-profile-3d {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        html:not(.dark) .user-profile-3d {
+            background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .user-profile-3d:hover {
+            transform: translateZ(10px);
+        }
+
+        .dark .user-profile-3d:hover {
+            background: rgba(0,240,255,0.05);
+            border-color: rgba(0,240,255,0.2);
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .dark .user-name { color: #f0f0ff; }
+        html:not(.dark) .user-name { color: #1a1a2e; }
+
+        .user-role {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .dark .user-role { color: #10b981; }
+        html:not(.dark) .user-role { color: #059669; }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1px solid #10b981;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .avatar-3d-container {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            transform-style: preserve-3d;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #00f0ff, #a855f7, #ff0080, #00f0ff);
+            animation: avatar-ring-spin 4s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes avatar-ring-spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .avatar-img {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background: linear-gradient(#0a0a1f, #0a0a1f) padding-box,
+                        linear-gradient(135deg, #00f0ff, #a855f7) border-box;
+            object-fit: cover;
+            z-index: 2;
+        }
+
+        html:not(.dark) .avatar-img {
+            background: linear-gradient(#fff, #fff) padding-box,
+                        linear-gradient(135deg, #6366f1, #a855f7) border-box;
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 2rem 4rem;
+            perspective: var(--perspective);
+        }
+
+        .page-title-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: entry-3d 1s var(--transition-smooth) forwards;
+            opacity: 0;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark .page-title {
+            background: linear-gradient(180deg, #ffffff 0%, #a0a0c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(0,240,255,0.3);
+        }
+
+        html:not(.dark) .page-title {
+            color: #1a1a2e;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        /* ==================== 3D CARDS GRID ==================== */
+        .cards-grid-3d {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            transform-style: preserve-3d;
+        }
+
+        /* ==================== HOLOGRAPHIC 3D CARD ==================== */
+        .holo-card-3d {
+            position: relative;
+            border-radius: 24px;
+            padding: 2rem;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: all 0.5s var(--transition-smooth);
+            animation: entry-3d 0.8s var(--transition-smooth) forwards;
+            opacity: 0;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .holo-card-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, 
+                var(--card-accent, rgba(0,240,255,0.5)), 
+                transparent 40%, 
+                transparent 60%, 
+                var(--card-accent, rgba(0,240,255,0.3)));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .holo-card-3d:hover::before {
+            opacity: 1;
+        }
+
+        .dark .holo-card-3d {
+            background: linear-gradient(145deg, rgba(20,20,50,0.6) 0%, rgba(10,10,30,0.8) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 
+                0 25px 50px -20px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(255,255,255,0.05),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        html:not(.dark) .holo-card-3d {
+            background: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(240,240,250,0.9) 100%);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 25px 50px -20px rgba(0,0,0,0.1),
+                0 0 0 1px rgba(255,255,255,0.8),
+                inset 0 1px 0 rgba(255,255,255,1);
+        }
+
+        .holo-card-3d:hover {
+            transform: translateY(-15px) translateZ(30px) rotateX(5deg);
+        }
+
+        .dark .holo-card-3d:hover {
+            box-shadow: 
+                0 35px 60px -20px rgba(0,0,0,0.6),
+                0 0 50px var(--glow-color, rgba(0,240,255,0.2)),
+                0 0 100px var(--glow-color, rgba(0,240,255,0.1)),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        html:not(.dark) .holo-card-3d:hover {
+            box-shadow: 
+                0 35px 60px -20px rgba(0,0,0,0.15),
+                0 0 0 1px rgba(100,100,255,0.2);
+        }
+
+        /* Card Shine Effect */
+        .card-shine-3d {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,0.1),
+                transparent
+            );
+            transform: skewX(-15deg);
+            pointer-events: none;
+            transition: 0.8s;
+            border-radius: 24px;
+        }
+
+        .holo-card-3d:hover .card-shine-3d {
+            left: 150%;
+        }
+
+        /* Holographic Overlay */
+        .holo-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background: linear-gradient(
+                135deg,
+                transparent 0%,
+                rgba(0,240,255,0.03) 25%,
+                rgba(168,85,247,0.03) 50%,
+                rgba(255,0,128,0.03) 75%,
+                transparent 100%
+            );
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .holo-card-3d:hover .holo-overlay {
+            opacity: 1;
+        }
+
+        /* Card Content */
+        .card-content-3d {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 3D Icon Container */
+        .icon-container-3d {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            margin-bottom: 1.5rem;
+            transform-style: preserve-3d;
+            perspective: 500px;
+        }
+
+        .icon-box-3d {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.5s var(--transition-bounce);
+            background: var(--icon-gradient);
+            box-shadow: 
+                0 15px 35px -10px var(--icon-shadow),
+                inset 0 -5px 20px rgba(0,0,0,0.2),
+                inset 0 5px 20px rgba(255,255,255,0.1);
+        }
+
+        .icon-box-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .icon-box-3d::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 20px;
+            background: var(--icon-shadow);
+            filter: blur(15px);
+            border-radius: 50%;
+            opacity: 0.5;
+            transform: translateZ(-20px);
+        }
+
+        .icon-box-3d i {
+            font-size: 2rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .holo-card-3d:hover .icon-box-3d {
+            transform: rotateY(15deg) rotateX(-15deg) translateZ(20px) scale(1.1);
+        }
+
+        /* Card Typography */
+        .card-title-3d {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .dark .card-title-3d { color: #ffffff; }
+        html:not(.dark) .card-title-3d { color: #1a1a2e; }
+
+        .holo-card-3d:hover .card-title-3d {
+            color: var(--card-accent);
+        }
+
+        .card-description-3d {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .dark .card-description-3d { color: rgba(255,255,255,0.6); }
+        html:not(.dark) .card-description-3d { color: rgba(0,0,0,0.6); }
+
+        /* Card Footer */
+        .card-footer-3d {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1.5rem;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        html:not(.dark) .card-footer-3d {
+            border-top-color: rgba(0,0,0,0.05);
+        }
+
+        .card-action-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--card-accent);
+        }
+
+        .card-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark .card-action-btn {
+            background: rgba(255,255,255,0.05);
+        }
+
+        html:not(.dark) .card-action-btn {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .card-action-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--card-accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .holo-card-3d:hover .card-action-btn::before {
+            opacity: 1;
+        }
+
+        .card-action-btn i {
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .holo-card-3d:hover .card-action-btn i {
+            color: white;
+            transform: translateX(3px);
+        }
+
+        /* ==================== CARD VARIANTS ==================== */
+        /* Dashboard Card */
+        .card-dashboard {
+            --card-accent: #4d7cff;
+            --glow-color: rgba(77, 124, 255, 0.3);
+            --icon-gradient: linear-gradient(135deg, #4d7cff 0%, #2563eb 100%);
+            --icon-shadow: rgba(37, 99, 235, 0.5);
+        }
+
+        /* Producao Card */
+        .card-producao {
+            --card-accent: #a855f7;
+            --glow-color: rgba(168, 85, 247, 0.3);
+            --icon-gradient: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+            --icon-shadow: rgba(124, 58, 237, 0.5);
+        }
+
+        /* Qualidade Card */
+        .card-qualidade {
+            --card-accent: #10b981;
+            --glow-color: rgba(16, 185, 129, 0.3);
+            --icon-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --icon-shadow: rgba(5, 150, 105, 0.5);
+        }
+
+        /* Cronograma Card */
+        .card-cronograma {
+            --card-accent: #f59e0b;
+            --glow-color: rgba(245, 158, 11, 0.3);
+            --icon-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --icon-shadow: rgba(217, 119, 6, 0.5);
+        }
+
+        /* Admin Card */
+        .card-admin {
+            --card-accent: #64748b;
+            --glow-color: rgba(100, 116, 139, 0.3);
+            --icon-gradient: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            --icon-shadow: rgba(71, 85, 105, 0.5);
+        }
+
+        /* Usuarios Card */
+        .card-usuarios {
+            --card-accent: #ec4899;
+            --glow-color: rgba(236, 72, 153, 0.3);
+            --icon-gradient: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            --icon-shadow: rgba(219, 39, 119, 0.5);
+        }
+
+        /* ==================== DECORATIVE ELEMENTS ==================== */
+        .corner-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .corner-decoration.top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid var(--card-accent);
+            border-left: 2px solid var(--card-accent);
+            border-radius: 10px 0 0 0;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid var(--card-accent);
+            border-right: 2px solid var(--card-accent);
+            border-radius: 0 0 10px 0;
+        }
+
+        /* Data Stream Effect */
+        .data-stream {
+            position: absolute;
+            right: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .holo-card-3d:hover .data-stream {
+            opacity: 0.3;
+        }
+
+        .data-stream-line {
+            position: absolute;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(180deg, transparent, var(--card-accent), transparent);
+            animation: data-stream 2s linear infinite;
+        }
+
+        .data-stream-line:nth-child(2) { animation-delay: 0.5s; }
+        .data-stream-line:nth-child(3) { animation-delay: 1s; }
+
+        /* ==================== FLOATING ACTION HINT ==================== */
+        .float-hint {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            animation: float-subtle 3s ease-in-out infinite;
+        }
+
+        .dark .float-hint {
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        html:not(.dark) .float-hint {
+            background: rgba(0,0,0,0.05);
+            color: rgba(0,0,0,0.5);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .float-hint i {
+            animation: float-subtle 1.5s ease-in-out infinite;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .header-3d {
+                padding: 0 1rem;
+            }
+
+            .logo-cube {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo-cube-face {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .logo-front { transform: translateZ(20px); }
+            .logo-back { transform: rotateY(180deg) translateZ(20px); }
+            .logo-right { transform: rotateY(90deg) translateZ(20px); }
+            .logo-left { transform: rotateY(-90deg) translateZ(20px); }
+            .logo-top { transform: rotateX(90deg) translateZ(20px); }
+            .logo-bottom { transform: rotateX(-90deg) translateZ(20px); }
+
+            .brand-title {
+                font-size: 1.1rem;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .main-content {
+                padding: 100px 1rem 3rem;
+            }
+
+            .cards-grid-3d {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .holo-card-3d {
+                padding: 1.5rem;
+            }
+
+            .geo-shapes {
+                display: none;
+            }
+
+            .float-hint {
+                display: none;
+            }
+        }
+
+        /* ==================== ACCESSIBILITY ==================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ==================== PRINT ==================== */
+        @media print {
+            .space-environment,
+            .scan-lines,
+            .float-hint {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .holo-card-3d {
+                break-inside: avoid;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1) !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 3D Space Environment -->
+    <div class="space-environment">
+        <!-- Starfield Layers -->
+        <div class="starfield">
+            <div class="star-layer star-layer-1"></div>
+            <div class="star-layer star-layer-2"></div>
+            <div class="star-layer star-layer-3"></div>
+        </div>
+
+        <!-- Nebula Clouds -->
+        <div class="nebula-container">
+            <div class="nebula-3d nebula-1"></div>
+            <div class="nebula-3d nebula-2"></div>
+            <div class="nebula-3d nebula-3"></div>
+            <div class="nebula-3d nebula-4"></div>
+        </div>
+
+        <!-- Geometric Shapes -->
+        <div class="geo-shapes">
+            <div class="geo-shape geo-cube"></div>
+            <div class="geo-shape geo-octahedron"></div>
+            <div class="geo-shape geo-ring"></div>
+            <div class="geo-shape geo-triangle"></div>
+        </div>
+
+        <!-- Grid Floor -->
+        <div class="grid-floor"></div>
+
+        <!-- Scan Lines -->
+        <div class="scan-lines"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-3d">
+        <div class="header-backdrop"></div>
+
+        <!-- Logo 3D -->
+        <div class="logo-3d-container">
+            <div class="logo-cube">
+                <div class="logo-cube-face logo-front"><i class="fas fa-cube"></i></div>
+                <div class="logo-cube-face logo-back"><i class="fas fa-cubes"></i></div>
+                <div class="logo-cube-face logo-right"><i class="fas fa-rocket"></i></div>
+                <div class="logo-cube-face logo-left"><i class="fas fa-gem"></i></div>
+                <div class="logo-cube-face logo-top"><i class="fas fa-star"></i></div>
+                <div class="logo-cube-face logo-bottom"><i class="fas fa-bolt"></i></div>
+            </div>
+            <div class="brand-text-3d">
+                <div class="brand-title">GESTÃO 2.0</div>
+                <div class="brand-subtitle">Plataforma Integrada</div>
+            </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+            <button class="theme-toggle-3d" onclick="toggleTheme()" title="Alternar tema">
+                <i class="fas fa-sun" id="theme-icon"></i>
+            </button>
+
+            <div class="user-profile-3d" onclick="logout()" title="Sair do sistema">
+                <div class="user-info">
+                    <div class="user-name">{{ nome }}</div>
+                    <div class="user-role">
+                        <span class="status-dot"></span>
+                        {{ role }}
+                    </div>
+                </div>
+                <div class="avatar-3d-container">
+                    <div class="avatar-ring"></div>
+                    <img src="https://ui-avatars.com/api/?name={{ nome }}&background=0a0a1f&color=00f0ff&bold=true" 
+                         alt="Avatar" 
+                         class="avatar-img">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Title -->
+        <div class="page-title-section">
+            <h1 class="page-title">CENTRO DE COMANDO</h1>
+            <p class="page-subtitle">Selecione um módulo para continuar</p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid-3d">
+
+            {% if role != 'supervisor' %}
+            <!-- Dashboard Card -->
+            <a href="/dashboard" class="holo-card-3d card-dashboard" style="animation-delay: 0.1s;">
+                <div class="card-shine-3d"></div>
+                <div class="holo-overlay"></div>
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration bottom-right"></div>
+                <div class="data-stream">
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                </div>
+
+                <div class="card-content-3d">
+                    <div class="icon-container-3d">
+                        <div class="icon-box-3d">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title-3d">Dashboard</h3>
+                    <p class="card-description-3d">
+                        Visão estratégica em tempo real. Acompanhe KPIs, metas e indicadores de desempenho global da operação.
+                    </p>
+                    <div class="card-footer-3d">
+                        <span class="card-action-text">Acessar Painel</span>
+                        <div class="card-action-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endif %}
+
+            <!-- Producao Card -->
+            <a href="/producao_analistas" class="holo-card-3d card-producao" style="animation-delay: 0.2s;">
+                <div class="card-shine-3d"></div>
+                <div class="holo-overlay"></div>
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration bottom-right"></div>
+                <div class="data-stream">
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                </div>
+
+                <div class="card-content-3d">
+                    <div class="icon-container-3d">
+                        <div class="icon-box-3d">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title-3d">Produção</h3>
+                    <p class="card-description-3d">
+                        Gestão completa de produtividade. Acompanhe o desempenho individual e das equipes em tempo real.
+                    </p>
+                    <div class="card-footer-3d">
+                        <span class="card-action-text">Gerenciar Equipe</span>
+                        <div class="card-action-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Qualidade Card -->
+            <a href="/qualidade" class="holo-card-3d card-qualidade" style="animation-delay: 0.3s;">
+                <div class="card-shine-3d"></div>
+                <div class="holo-overlay"></div>
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration bottom-right"></div>
+                <div class="data-stream">
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                </div>
+
+                <div class="card-content-3d">
+                    <div class="icon-container-3d">
+                        <div class="icon-box-3d">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title-3d">Qualidade</h3>
+                    <p class="card-description-3d">
+                        Controle de qualidade avançado. Auditoria, análise de erros e relatórios de conformidade detalhados.
+                    </p>
+                    <div class="card-footer-3d">
+                        <span class="card-action-text">Verificar Erros</span>
+                        <div class="card-action-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            {% if role != 'supervisor' %}
+            <!-- Cronograma Card -->
+            <a href="/atividades_2026" class="holo-card-3d card-cronograma" style="animation-delay: 0.35s;">
+                <div class="card-shine-3d"></div>
+                <div class="holo-overlay"></div>
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration bottom-right"></div>
+                <div class="data-stream">
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                </div>
+
+                <div class="card-content-3d">
+                    <div class="icon-container-3d">
+                        <div class="icon-box-3d">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title-3d">Cronograma 2026</h3>
+                    <p class="card-description-3d">
+                        Planejamento estratégico e execução. Fiscalização IP e Censo para PI, MA e AL com timeline interativa.
+                    </p>
+                    <div class="card-footer-3d">
+                        <span class="card-action-text">Ver Cronograma</span>
+                        <div class="card-action-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endif %}
+
+            {% if role == 'admin' %}
+            <!-- Admin Card -->
+            <a href="/admin" class="holo-card-3d card-admin" style="animation-delay: 0.4s;">
+                <div class="card-shine-3d"></div>
+                <div class="holo-overlay"></div>
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration bottom-right"></div>
+                <div class="data-stream">
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                </div>
+
+                <div class="card-content-3d">
+                    <div class="icon-container-3d">
+                        <div class="icon-box-3d">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title-3d">Admin Dados</h3>
+                    <p class="card-description-3d">
+                        Painel de controle avançado. Inserção manual de dados e configurações do sistema.
+                    </p>
+                    <div class="card-footer-3d">
+                        <span class="card-action-text">Configurar</span>
+                        <div class="card-action-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Usuarios Card -->
+            <a href="/usuarios" class="holo-card-3d card-usuarios" style="animation-delay: 0.45s;">
+                <div class="card-shine-3d"></div>
+                <div class="holo-overlay"></div>
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration bottom-right"></div>
+                <div class="data-stream">
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                    <div class="data-stream-line"></div>
+                </div>
+
+                <div class="card-content-3d">
+                    <div class="icon-container-3d">
+                        <div class="icon-box-3d">
+                            <i class="fas fa-users-shield"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title-3d">Usuários</h3>
+                    <p class="card-description-3d">
+                        Gestão completa de acessos. Controle de contas, senhas e níveis de permissão do sistema.
+                    </p>
+                    <div class="card-footer-3d">
+                        <span class="card-action-text">Gerenciar Acessos</span>
+                        <div class="card-action-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endif %}
+
+        </div>
+    
